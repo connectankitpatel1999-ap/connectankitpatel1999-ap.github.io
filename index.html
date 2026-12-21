@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ankit Patel portfolio</title>
-<meta name="claude:search" content="One-page portfolio of a data analyst and analytics engineer. Shows a cobalt hero with a data-pipeline drawing, a strip of headline facts, four case-study cards linking to demo dashboards and code templates, an experience timeline, a grouped tech stack and a contact footer. Similar to a personal résumé site or developer portfolio.">
+<meta name="claude:search" content="One-page portfolio of a data analyst and analytics engineer. Shows a cobalt hero with a data-pipeline drawing, a strip of headline facts, three case-study cards linking to demo dashboards, an experience timeline, a grouped tech stack and a contact footer. Similar to a personal résumé site or developer portfolio.">
 <meta name="description" content="Ankit Patel — Data Analyst, Business Analyst and Analytics Engineer in Bengaluru. SQL, Python, Metabase, Power BI, Google Apps Script, data quality and cost analytics.">
 <meta property="og:title" content="Ankit Patel — Data & Analytics Engineering">
 <meta property="og:description" content="Trusted numbers, reconciled pipelines and automated alerts. Case studies built on synthetic demo data.">
@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>@media(min-width:981px){.cases{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -132,7 +133,7 @@
     <div class="metric"><b>3+ yrs</b><span>in analytics and operations data</span></div>
     <div class="metric"><b>3</b><span>SQL engines used daily</span></div>
     <div class="metric"><b>3</b><span>industries: AI media, EdTech, research</span></div>
-    <div class="metric"><b>5</b><span>public project repos</span></div>
+    <div class="metric"><b>2</b><span>live demo dashboards</span></div>
   </div>
 </section>
 
@@ -203,39 +204,6 @@
           <div class="links">
             <a class="btn" href="https://connectankitpatel1999-ap.github.io/artist-productivity-cost-dashboard/" rel="noopener">Live demo</a>
             <a class="btn" href="https://github.com/connectankitpatel1999-ap/artist-productivity-cost-dashboard" rel="noopener">Code</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="viz" aria-hidden="true">
-          <svg viewBox="0 0 240 130" font-family="Inter,sans-serif" font-size="10">
-            <g fill="var(--bg)" stroke="var(--line)" stroke-width="1.5">
-              <rect x="8" y="14" width="66" height="30" rx="6"/><rect x="8" y="50" width="66" height="30" rx="6"/><rect x="8" y="86" width="66" height="30" rx="6"/>
-              <rect x="166" y="50" width="66" height="30" rx="6"/>
-            </g>
-            <rect x="94" y="40" width="54" height="50" rx="8" fill="var(--accent)"/>
-            <g fill="var(--ink)" text-anchor="middle">
-              <text x="41" y="33">dirty IDs</text><text x="41" y="69">last 3 days</text><text x="41" y="105">sync log</text>
-              <text x="199" y="69">clean</text>
-            </g>
-            <text x="121" y="69" fill="#fff" text-anchor="middle" font-weight="600">match</text>
-            <g stroke="var(--muted)" stroke-width="1.5" fill="none"><path d="M74 29 C86 29 84 56 94 56"/><path d="M74 65 H94"/><path d="M74 101 C86 101 84 74 94 74"/><path d="M148 65 H166"/></g>
-          </svg>
-        </div>
-        <div class="body">
-          <h3>Analytics engineering patterns</h3>
-          <p>Reusable, secret-free templates for the plumbing behind reliable reporting.</p>
-          <ul>
-            <li>Fuzzy ID mapping with rapidfuzz and hold-out validation</li>
-            <li>Rolling 3-day incremental refresh that avoids timeouts</li>
-            <li>Stale-sync detection plus row and total reconciliation</li>
-            <li>Apps Script starter: dry-run flag, row-count guard, Slack SLA alerts</li>
-          </ul>
-          <div class="tags"><span class="tag">rapidfuzz</span><span class="tag">SQL</span><span class="tag">Apps Script</span><span class="tag">clasp + Git</span></div>
-          <div class="links">
-            <a class="btn" href="https://github.com/connectankitpatel1999-ap/analytics-engineering-patterns" rel="noopener">Patterns</a>
-            <a class="btn" href="https://github.com/connectankitpatel1999-ap/apps-script-reporting-starter" rel="noopener">Apps Script starter</a>
           </div>
         </div>
       </article>
