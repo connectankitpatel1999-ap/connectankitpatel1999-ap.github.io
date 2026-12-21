@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ankit Patel portfolio</title>
-<meta name="claude:search" content="One-page portfolio of a data analyst and analytics engineer. Shows a cobalt hero with a data-pipeline drawing, a strip of headline facts, three case-study cards linking to demo dashboards, an experience timeline, a grouped tech stack and a contact footer. Similar to a personal résumé site or developer portfolio.">
+<meta name="claude:search" content="One-page portfolio of a data analyst and analytics engineer. Shows a cobalt hero with a data-pipeline drawing, a strip of headline facts, four case-study cards linking to demo dashboards and code, an experience timeline, a grouped tech stack and a contact footer. Similar to a personal résumé site or developer portfolio.">
 <meta name="description" content="Ankit Patel — Data Analyst, Business Analyst and Analytics Engineer in Bengaluru. SQL, Python, Metabase, Power BI, Google Apps Script, data quality and cost analytics.">
 <meta property="og:title" content="Ankit Patel — Data & Analytics Engineering">
 <meta property="og:description" content="Trusted numbers, reconciled pipelines and automated alerts. Case studies built on synthetic demo data.">
@@ -13,7 +13,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<style>@media(min-width:981px){.cases{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -140,7 +139,7 @@
 <section class="band" id="work">
   <div class="wrap">
     <h2>Case studies</h2>
-    <p class="lede">Clean-room rebuilds of problems I solve at work, each with its own data generator, SQL and live demo, plus one personal AI build.</p>
+    <p class="lede">Clean-room rebuilds of problems I solve at work, each with its own data generator, SQL and live demo, plus two personal builds.</p>
     <div class="cases">
 
       <article class="case">
@@ -237,13 +236,49 @@
           <div class="tags"><span class="tag">Gemini API</span><span class="tag">Node.js / Express</span><span class="tag">JavaScript</span><span class="tag">Evaluation</span></div>
           <div class="links">
             <a class="btn" href="mailto:connect.ankitpatel1999@gmail.com?subject=ScriptForge%20Studio%20demo">Demo on request</a>
-            <a class="btn" href="https://github.com/connectankitpatel1999-ap/scriptforge-studio" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="viz" aria-hidden="true">
+          <svg viewBox="0 0 240 130" font-family="Inter,sans-serif" font-size="9.5">
+            <g fill="var(--bg)" stroke="var(--line)" stroke-width="1.5">
+              <rect x="8" y="16" width="44" height="22" rx="4"/><rect x="8" y="44" width="44" height="22" rx="4"/><rect x="8" y="72" width="44" height="22" rx="4"/>
+            </g>
+            <g fill="var(--ink)" text-anchor="middle"><text x="30" y="30">batch</text><text x="30" y="58">batch</text><text x="30" y="86">batch</text></g>
+            <path d="M52 27 H72 M52 55 H72 M52 83 H72" stroke="var(--muted)" stroke-width="1.5"/>
+            <rect x="72" y="16" width="44" height="78" rx="6" fill="var(--accent)"/>
+            <text x="94" y="52" fill="#fff" text-anchor="middle" font-weight="600">queue</text>
+            <text x="94" y="65" fill="#fff" text-anchor="middle">+ limits</text>
+            <path d="M116 55 H132" stroke="var(--muted)" stroke-width="1.5"/>
+            <path d="M136 108 V20 H232" stroke="var(--line)" stroke-width="1.5" fill="none"/>
+            <g fill="var(--accent)" opacity=".8">
+              <rect x="142" y="92" width="10" height="16"/><rect x="156" y="88" width="10" height="20"/><rect x="170" y="90" width="10" height="18"/><rect x="184" y="84" width="10" height="24"/>
+            </g>
+            <rect x="198" y="52" width="10" height="56" fill="#e6261f"/>
+            <path d="M136 66 H232" stroke="#e6261f" stroke-dasharray="4 3"/>
+            <text x="140" y="61" fill="var(--muted)">bounce limit</text>
+            <text x="216" y="122" text-anchor="middle" fill="#e6261f" font-weight="600">paused</text>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>PulseMail</h3>
+          <p>Personal build: an in-house bulk email platform that queues, throttles and tracks large campaigns, and stops itself when deliverability drops.</p>
+          <ul>
+            <li>Chunked BullMQ dispatch for 100k+ lead audiences, with deterministic job IDs and a reconciliation sweep that prevents duplicate sends</li>
+            <li>Deliverability circuit breaker: pauses all sending when the rolling 24-hour bounce or complaint rate crosses its limit</li>
+            <li>PostgreSQL analytics through Prisma, plus an async lead-verification pipeline (syntax, MX and verifier APIs)</li>
+          </ul>
+          <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Redis / BullMQ</span><span class="tag">TypeScript</span><span class="tag">React</span></div>
+          <div class="links">
+            <a class="btn" href="https://github.com/connectankitpatel1999-ap/pulsemail" rel="noopener">Code</a>
           </div>
         </div>
       </article>
 
     </div>
-    <p class="note">All dashboards use synthetic demo data, recreated for portfolio demonstration. ScriptForge Studio is a personal project shown with synthetic or public-domain samples only. No employer code, data or names are used.</p>
+    <p class="note">All dashboards use synthetic demo data, recreated for portfolio demonstration. ScriptForge Studio and PulseMail are personal projects; PulseMail is shown with a fictional brand. No employer code, data or names are used.</p>
   </div>
 </section>
 
