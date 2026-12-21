@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScriptForge Studio demo</title>
+<meta name="description" content="Interactive demo of ScriptForge Studio: episode video to formatted screenplay, with a six-part QA score against a human reference. Synthetic sample data.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ecf8);--muted:light-dark(#4a5068,#a3abc4);--pale:light-dark(#eef2ff,#121831);--line:light-dark(#d6dcf0,#252d4a);--accent:light-dark(#1240e0,#8aa6ff);--strip:light-dark(#1240e0,#0f2a9e);--red:light-dark(#d4201a,#ff6b62);--green:light-dark(#00874c,#3fd28c);--amber:light-dark(#a86a00,#ffc44d);--paper:light-dark(#fffdf6,#151a2c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+p{margin:0}a{color:var(--accent)}
+.band{padding:clamp(20px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--strip);color:#fff}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}header .top a{color:#dfe6ff}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:999px;font-size:13px}
+header h1{font-size:clamp(28px,4vw,42px);margin-top:16px}header .sub{color:#dfe6ff;margin-top:8px;max-width:70ch}
+.layout{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.panel h2{font-size:19px;margin-bottom:10px}
+.ep{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;cursor:pointer;color:inherit;font:inherit}
+.ep[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);background:var(--pale)}
+.ep svg{width:72px;height:44px;border-radius:5px;display:block}
+.ep b{display:block;font-size:15px}.ep span{font-size:13px;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.seg button{flex:1;min-height:44px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:600}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer;width:100%}
+.btn.ghost{background:none;color:var(--accent);width:auto}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.small{font-size:13px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.steps li{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.steps li.run{border-color:var(--amber);color:var(--amber);font-weight:600}
+.steps li.done{border-color:var(--green);color:var(--green)}
+.notice{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:8px;background:var(--pale);display:none}
+.notice.show{display:block}
+.out{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;margin-top:20px}
+@media(max-width:1000px){.out{grid-template-columns:minmax(0,1fr)}}
+.script{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px clamp(14px,4vw,44px);font:15px/1.5 "Courier Prime","Courier New",monospace;max-height:560px;overflow:auto}
+.script .sh{font-weight:700;text-transform:uppercase;margin:16px 0 6px}
+.script .act{margin:6px 0}
+.script .ch{margin:12px 0 0;padding-left:38%;text-transform:uppercase}
+.script .par{padding-left:30%;font-style:italic}
+.script .dl{padding-left:20%;padding-right:12%}
+.script .tr{padding-left:20%;padding-right:12%;color:var(--muted);font-size:13.5px}
+@media(max-width:600px){.script .ch{padding-left:25%}.script .dl,.script .tr{padding-left:8%;padding-right:0}.script .par{padding-left:15%}}
+.empty{color:var(--muted);text-align:center;padding:60px 10px;font-family:Inter,sans-serif}
+.score{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.score b{font-family:"Space Grotesk",sans-serif;font-size:44px;line-height:1;color:var(--accent)}
+.rb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.track{position:relative;height:12px;background:var(--pale);border-radius:4px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px;transition:width .6s}
+.track em{position:absolute;top:-3px;width:3px;height:18px;background:var(--red)}
+.val{text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--pale);border:1px solid var(--line)}
+.chip.warn{border-color:var(--amber);color:var(--amber)}
+pre{background:var(--pale);border-radius:8px;padding:12px;font-size:13px;overflow:auto;max-height:220px}
+details summary{cursor:pointer;font-weight:600;margin-top:14px;min-height:32px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top"><span class="pill">Interactive demo · synthetic sample episodes, no real scripts</span><a href="../../#work">← Back to portfolio</a></div>
+    <h1>ScriptForge Studio</h1>
+    <p class="sub">Episode video → house-format screenplay with Gemini, then a QA score against a human-written reference. This page replays the real flow on built-in sample data. No video is uploaded and no API is called.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="layout">
+      <aside class="panel">
+        <h2>1 · Pick an episode</h2>
+        <div id="eps"></div>
+        <h2 style="margin-top:14px">2 · Workflow</h2>
+        <div class="seg" id="modes" role="group" aria-label="Workflow">
+          <button type="button" data-m="original" aria-pressed="true">Original</button>
+          <button type="button" data-m="localization" aria-pressed="false">Localization</button>
+          <button type="button" data-m="reskin" aria-pressed="false">Reskin</button>
+        </div>
+        <p class="small" id="modeHint"></p>
+        <h2 style="margin-top:14px">3 · Generate</h2>
+        <button class="btn" id="go" type="button">Generate screenplay</button>
+      </aside>
+
+      <section class="panel" aria-live="polite">
+        <h2>Pipeline</h2>
+        <ol class="steps" id="steps"></ol>
+        <p class="notice" id="notice"></p>
+        <div class="out">
+          <div>
+            <h2 id="scriptTitle">Screenplay</h2>
+            <div class="script" id="script"><p class="empty">Pick an episode and click <b>Generate screenplay</b>.</p></div>
+          </div>
+          <div>
+            <h2>QA vs human reference</h2>
+            <div id="qa"><p class="small">The six-part rubric score appears after generation.</p></div>
+            <h3 style="font-size:16px;margin-top:18px">Cast Bible check</h3>
+            <div class="chips" id="cast"><span class="small">Runs with the pipeline.</span></div>
+            <details id="srtBox" hidden>
+              <summary>Subtitle export (.srt)</summary>
+              <pre id="srt"></pre>
+              <button class="btn ghost" id="copySrt" type="button">Copy subtitles</button>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap">Synthetic sample: the show, characters and scripts are invented for this demo. The real app runs the same steps on uploaded video with the Gemini API behind a Node.js/Express proxy. Built by <a href="../../">Ankit Patel</a>.</div></footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+
+const CAST = ['MEERA (30s, lighthouse keeper)', 'ARJUN (40s, her estranged brother)', 'NANI (70s, their grandmother)'];
+const EPISODES = [
+  { id: 'E01', title: 'The Lantern Keeper · Ep 1', len: '1:52', hue: 220, rateLimit: false,
+    scenes: [
+      ['sh', 'EXT. CLIFFSIDE LIGHTHOUSE - NIGHT'],
+      ['act', 'Rain slants across the lamp room. MEERA winds the old clockwork by hand, counting under her breath.'],
+      ['ch', 'MEERA'], ['par', '(to herself)'], ['dl', 'Forty-one... forty-two. Stay lit. Just tonight.', 'Iktaalees... bayaalees. Jalte rehna. Bas aaj raat.'],
+      ['act', 'A knock below. Three slow beats. She freezes.'],
+      ['sh', 'INT. LIGHTHOUSE - STAIRWELL - CONTINUOUS'],
+      ['act', 'ARJUN stands dripping in the doorway, a cardboard box under one arm.'],
+      ['ch', 'ARJUN'], ['dl', 'Nani sent me. She said you stopped answering.', 'Nani ne bheja hai. Kehti hai tum phone nahi uthati.'],
+      ['ch', 'MEERA'], ['dl', 'Twelve years, and she sends you with a box?', 'Baarah saal, aur woh tumhe ek dabba deke bhejti hai?'],
+      ['act', 'He sets it down. Inside: a brass key, wrapped in a child\'s drawing of the lighthouse.'],
+    ],
+    qa: [86, 82, 78, 84, 95, 80], ref: [90, 88, 85, 86, 97, 84] },
+  { id: 'E02', title: 'The Lantern Keeper · Ep 2', len: '2:05', hue: 280, rateLimit: true,
+    scenes: [
+      ['sh', 'INT. NANI\'S KITCHEN - MORNING'],
+      ['act', 'Steam from a pressure cooker. NANI chops ginger without looking at the knife.'],
+      ['ch', 'NANI'], ['dl', 'The key opens nothing in that tower. It opens the boat shed.', 'Woh chaabi minar ki nahi hai. Naav ghar ki hai.'],
+      ['ch', 'ARJUN'], ['par', '(too quickly)'], ['dl', 'Dad\'s boat shed? You said it burned.', 'Papa ka naav ghar? Aapne kaha tha jal gaya.'],
+      ['act', 'NANI stops chopping. MEERA, in the doorway, has heard everything.'],
+      ['sh', 'EXT. HARBOUR - BOAT SHED - DAY'],
+      ['act', 'Salt-white doors, a new padlock. The brass key slides in, and turns.'],
+    ],
+    qa: [74, 85, 88, 90, 93, 76], ref: [88, 87, 86, 91, 96, 83] },
+  { id: 'E03', title: 'The Lantern Keeper · Ep 3', len: '1:47', hue: 160, rateLimit: false,
+    scenes: [
+      ['sh', 'INT. BOAT SHED - DAY'],
+      ['act', 'Dust in the light. Under a tarp: a small wooden boat, freshly painted. Someone has kept it alive.'],
+      ['ch', 'MEERA'], ['dl', 'This was painted last month.', 'Yeh pichhle mahine rang hui hai.'],
+      ['ch', 'ARJUN'], ['dl', 'Then somebody still comes here.', 'Toh koi abhi bhi yahan aata hai.'],
+      ['act', 'Footsteps on the gravel outside. Both of them turn to the door.'],
+    ],
+    qa: [88, 90, 84, 87, 96, 85], ref: [89, 90, 86, 88, 97, 86] },
+];
+const RUBRIC = ['Localization', 'Scene description', 'Emotional expression', 'Conflict / tension', 'Formatting', 'Performance cues'];
+const RESKIN = [['LIGHTHOUSE', 'OBSERVATORY'], ['lighthouse', 'observatory'], ['lamp room', 'dome'], ['BOAT SHED', 'HANGAR'], ['boat shed', 'hangar'], ['boat', 'glider'], ['HARBOUR', 'AIRFIELD'], ['clockwork', 'telescope motor']];
+const MODE_HINT = {
+  original: 'Writes the screenplay in the source language from the video log.',
+  localization: 'Keeps scenes and timing, adds a Hindi (romanised) line under each line of dialogue.',
+  reskin: 'Keeps the story beats but swaps the setting, here a lighthouse becomes a mountain observatory.',
+};
+const STEPS = ['Upload', 'Video → exact log', 'Draft screenplay', 'Cast Bible check', 'QA vs reference', 'Exports'];
+
+let ep = EPISODES[0], mode = 'original', busy = false;
+
+$('eps').innerHTML = EPISODES.map((e, i) => `<button class="ep" type="button" data-i="${i}" aria-pressed="${i === 0}">
+  <svg viewBox="0 0 72 44" aria-hidden="true"><rect width="72" height="44" fill="hsl(${e.hue} 55% 30%)"/><circle cx="52" cy="14" r="6" fill="hsl(${e.hue} 80% 80%)"/><path d="M0 44 L22 22 L36 32 L50 20 L72 40 V44Z" fill="hsl(${e.hue} 45% 18%)"/><path d="M30 18 l10 6 -10 6z" fill="#fff" opacity=".85"/></svg>
+  <span><b>${esc(e.title)}</b><span>${e.len} · synthetic sample</span></span></button>`).join('');
+$('eps').addEventListener('click', (ev) => {
+  const b = ev.target.closest('.ep'); if (!b || busy) return;
+  ep = EPISODES[+b.dataset.i];
+  document.querySelectorAll('.ep').forEach((x) => x.setAttribute('aria-pressed', x === b));
+});
+$('modes').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b || busy) return;
+  mode = b.dataset.m;
+  document.querySelectorAll('#modes button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  $('modeHint').textContent = MODE_HINT[mode];
+});
+$('modeHint').textContent = MODE_HINT[mode];
+
+function drawSteps(active, done) {
+  $('steps').innerHTML = STEPS.map((s, i) => `<li class="${i < done ? 'done' : i === active ? 'run' : ''}">${i < done ? '✓ ' : ''}${s}</li>`).join('');
+}
+drawSteps(-1, 0);
+
+function reskin(t) { return mode === 'reskin' ? RESKIN.reduce((s, [a, b]) => s.split(a).join(b), t) : t; }
+function renderScript() {
+  const lines = ep.scenes.map(([k, t, tr]) => {
+    if (k === 'dl') return `<p class="dl">${esc(reskin(t))}</p>` + (mode === 'localization' ? `<p class="tr">${esc(tr)}</p>` : '');
+    return `<p class="${k}">${esc(reskin(t))}</p>`;
+  });
+  $('script').innerHTML = `<p class="act" style="text-align:center">${esc(reskin(ep.title.toUpperCase()))}<br><span style="font-size:13px">${mode === 'original' ? 'Original' : mode === 'localization' ? 'Localization · Hindi (romanised)' : 'Reskin · observatory setting'}</span></p>` + lines.join('');
+  $('scriptTitle').textContent = `Screenplay · ${ep.id}`;
+}
+function renderQA() {
+  const adj = mode === 'localization' ? [6, 0, -2, 0, -1, 0] : mode === 'reskin' ? [0, -4, 0, -1, 0, -2] : [0, 0, 0, 0, 0, 0];
+  const s = ep.qa.map((v, i) => Math.max(0, Math.min(100, v + adj[i])));
+  const overall = Math.round(s.reduce((a, b) => a + b, 0) / s.length);
+  const refAvg = Math.round(ep.ref.reduce((a, b) => a + b, 0) / ep.ref.length);
+  const weakest = RUBRIC[s.indexOf(Math.min(...s))];
+  $('qa').innerHTML = `<div class="score"><b>${overall}</b><span class="small">/ 100 overall · human reference ${refAvg}</span></div>` +
+    s.map((v, i) => `<div class="rb"><span>${RUBRIC[i]}</span><div class="track" title="Red mark: human reference ${ep.ref[i]}"><i style="width:0"></i><em style="left:${ep.ref[i]}%"></em></div><span class="val">${v}</span></div>`).join('') +
+    `<p class="small" style="margin-top:8px">Bars: AI script. Red marks: human reference. Weakest area: <b>${weakest}</b>. It's flagged for the editor first.</p>`;
+  requestAnimationFrame(() => document.querySelectorAll('#qa .track i').forEach((el, i) => { el.style.width = s[i] + '%'; }));
+}
+function renderCast() {
+  const names = ['MEERA', 'ARJUN', 'NANI'];
+  const present = names.filter((n) => ep.scenes.some(([k, t]) => k === 'ch' && t === n));
+  $('cast').innerHTML = CAST.map((c) => {
+    const n = c.split(' ')[0];
+    return `<span class="chip ${present.includes(n) ? '' : 'warn'}">${present.includes(n) ? '✓' : '–'} ${esc(c)}</span>`;
+  }).join('') + `<span class="small" style="width:100%">Names, ages and roles stay consistent across episodes. Characters missing from this episode are marked "–".</span>`;
+}
+function renderSrt() {
+  let t = 0, n = 0;
+  const fmt = (s) => { const m = Math.floor(s / 60), x = s % 60; return `00:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')},000`; };
+  const out = [];
+  ep.scenes.forEach(([k, line, tr]) => {
+    if (k !== 'dl') return;
+    n++; const a = t + 2, b = a + 4; t = b;
+    out.push(`${n}\n${fmt(a)} --> ${fmt(b)}\n${mode === 'localization' ? tr : reskin(line)}\n`);
+  });
+  $('srt').textContent = out.join('\n');
+  $('srtBox').hidden = false;
+}
+
+$('go').addEventListener('click', async () => {
+  if (busy) return; busy = true; $('go').disabled = true;
+  $('notice').className = 'notice'; $('qa').innerHTML = '<p class="small">Scoring…</p>';
+  $('script').innerHTML = '<p class="empty">Working…</p>'; $('srtBox').hidden = true;
+  for (let i = 0; i < STEPS.length; i++) {
+    drawSteps(i, i);
+    if (i === 1 && ep.rateLimit) {
+      $('notice').textContent = 'Gemini returned HTTP 429 (rate limit). Retrying with backoff in 2 s, attempt 2 of 3…';
+      $('notice').className = 'notice show';
+      await wait(2000);
+      $('notice').textContent = 'Retry succeeded after a 429. The job continued without user action.';
+    }
+    await wait(650);
+    if (i === 2) renderScript();
+    if (i === 3) renderCast();
+    if (i === 4) renderQA();
+    if (i === 5) renderSrt();
+  }
+  drawSteps(-1, STEPS.length);
+  busy = false; $('go').disabled = false;
+});
+$('copySrt').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('srt').textContent); $('copySrt').textContent = 'Copied'; }
+  catch (e) { $('copySrt').textContent = 'Select the text above to copy'; }
+  setTimeout(() => { $('copySrt').textContent = 'Copy subtitles'; }, 2000);
+});
+}
+</script>
+</body>
+</html>
