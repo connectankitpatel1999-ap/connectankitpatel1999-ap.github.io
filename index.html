@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankit Patel portfolio</title>
+<meta name="claude:search" content="One-page portfolio of a data analyst and analytics engineer. Shows a cobalt hero with a data-pipeline drawing, a strip of headline facts, four case-study cards linking to demo dashboards and code templates, an experience timeline, a grouped tech stack and a contact footer. Similar to a personal résumé site or developer portfolio.">
+<meta name="description" content="Ankit Patel — Data Analyst, Business Analyst and Analytics Engineer in Bengaluru. SQL, Python, Metabase, Power BI, Google Apps Script, data quality and cost analytics.">
+<meta property="og:title" content="Ankit Patel — Data & Analytics Engineering">
+<meta property="og:description" content="Trusted numbers, reconciled pipelines and automated alerts. Case studies built on synthetic demo data.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Ankit Patel</a>
+    <div class="links scroll">
+      <a href="#work">Case studies</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Ankit Patel</h1>
+      <p class="role">Data Analyst · Business Analyst · Analytics Engineer</p>
+      <p class="pitch">I build the numbers teams can trust: SQL across three engines, reconciled and freshness-checked pipelines, cost and unit-economics dashboards, and automated alerts that flag problems before anyone asks.</p>
+      <div class="cta">
+        <a class="btn solid" href="https://github.com/connectankitpatel1999-ap" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/ankit-patel-ap99" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#contact">Email me</a>
+      </div>
+      <p class="loc">Bengaluru, India · Open to Data Analyst, Business Analyst and Analytics Engineer roles</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 520 340" role="img" aria-label="Pipeline drawing: three SQL sources feed automated checks, which feed a dashboard and a Slack alert">
+        <defs>
+          <linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d5ff"/></linearGradient>
+          <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecff"/></linearGradient>
+        </defs>
+        <!-- flows -->
+        <g fill="none" stroke="#9db3ff" stroke-width="2.5" stroke-dasharray="6 6">
+          <path d="M104 62 C150 62 150 150 190 150"/>
+          <path d="M104 170 L190 170"/>
+          <path d="M104 278 C150 278 150 190 190 190"/>
+          <path d="M346 150 C380 150 380 84 404 84"/>
+          <path d="M346 190 C380 190 380 262 404 262"/>
+        </g>
+        <!-- sources -->
+        <g font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#0b0d14">
+          <g transform="translate(18 28)">
+            <ellipse cx="44" cy="62" rx="40" ry="7" fill="#0a2aa8" opacity=".5"/>
+            <path d="M4 12 v44 a40 10 0 0 0 80 0 v-44z" fill="url(#cyl)"/>
+            <ellipse cx="44" cy="12" rx="40" ry="10" fill="#ffffff" stroke="#c9d5ff"/>
+            <text x="44" y="42">PostgreSQL</text>
+          </g>
+          <g transform="translate(18 136)">
+            <ellipse cx="44" cy="62" rx="40" ry="7" fill="#0a2aa8" opacity=".5"/>
+            <path d="M4 12 v44 a40 10 0 0 0 80 0 v-44z" fill="url(#cyl)"/>
+            <ellipse cx="44" cy="12" rx="40" ry="10" fill="#ffffff" stroke="#c9d5ff"/>
+            <text x="44" y="42">Databricks</text>
+          </g>
+          <g transform="translate(18 244)">
+            <ellipse cx="44" cy="62" rx="40" ry="7" fill="#0a2aa8" opacity=".5"/>
+            <path d="M4 12 v44 a40 10 0 0 0 80 0 v-44z" fill="url(#cyl)"/>
+            <ellipse cx="44" cy="12" rx="40" ry="10" fill="#ffffff" stroke="#c9d5ff"/>
+            <text x="44" y="42">BigQuery</text>
+          </g>
+        </g>
+        <!-- checks -->
+        <g font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#0b0d14">
+          <rect x="196" y="112" width="156" height="128" rx="10" fill="#0a2aa8" opacity=".45" transform="translate(5 6)"/>
+          <rect x="190" y="106" width="156" height="128" rx="10" fill="url(#card)"/>
+          <text x="206" y="130" font-weight="600" font-family="'Space Grotesk',Inter,sans-serif" font-size="14">Data health</text>
+          <g transform="translate(206 146)">
+            <circle cx="7" cy="7" r="7" fill="#00a05a"/><path d="M3.5 7.2l2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2" fill="none"/>
+            <text x="20" y="11">Freshness</text>
+          </g>
+          <g transform="translate(206 170)">
+            <circle cx="7" cy="7" r="7" fill="#00a05a"/><path d="M3.5 7.2l2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2" fill="none"/>
+            <text x="20" y="11">Row counts</text>
+          </g>
+          <g transform="translate(206 194)">
+            <circle cx="7" cy="7" r="7" fill="#ffb400"/><rect x="6" y="3" width="2" height="5.5" fill="#0b0d14"/><rect x="6" y="9.6" width="2" height="2" fill="#0b0d14"/>
+            <text x="20" y="11">Totals reconcile</text>
+          </g>
+        </g>
+        <!-- dashboard -->
+        <g font-family="Inter,system-ui,sans-serif" fill="#0b0d14">
+          <rect x="415" y="34" width="100" height="104" rx="10" fill="#0a2aa8" opacity=".45"/>
+          <rect x="408" y="28" width="104" height="104" rx="10" fill="url(#card)"/>
+          <text x="420" y="48" font-size="12" font-weight="600">Cost / min</text>
+          <rect x="420" y="98" width="12" height="22" rx="2" fill="#1240e0"/>
+          <rect x="438" y="84" width="12" height="36" rx="2" fill="#1240e0"/>
+          <rect x="456" y="72" width="12" height="48" rx="2" fill="#1240e0"/>
+          <rect x="474" y="90" width="12" height="30" rx="2" fill="#1240e0"/>
+          <rect x="492" y="62" width="12" height="58" rx="2" fill="#e6261f"/>
+          <path d="M418 76 H506" stroke="#0b0d14" stroke-width="1.2" stroke-dasharray="3 3"/>
+        </g>
+        <!-- alert -->
+        <g font-family="Inter,system-ui,sans-serif" fill="#0b0d14">
+          <rect x="415" y="216" width="100" height="92" rx="10" fill="#0a2aa8" opacity=".45"/>
+          <rect x="408" y="210" width="104" height="92" rx="10" fill="url(#card)"/>
+          <circle cx="424" cy="228" r="6" fill="#e6261f"/>
+          <text x="436" y="232" font-size="12" font-weight="600">SLA alert</text>
+          <rect x="418" y="244" width="84" height="8" rx="4" fill="#c9d5ff"/>
+          <rect x="418" y="258" width="64" height="8" rx="4" fill="#c9d5ff"/>
+          <rect x="418" y="276" width="34" height="16" rx="8" fill="#e6261f"/>
+          <text x="435" y="288" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">7d+</text>
+        </g>
+      </svg>
+      <figcaption>How I work: sources → automated checks → dashboards and alerts.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="metrics" aria-label="At a glance">
+  <div class="wrap">
+    <div class="metric"><b>3+ yrs</b><span>in analytics and operations data</span></div>
+    <div class="metric"><b>3</b><span>SQL engines used daily</span></div>
+    <div class="metric"><b>3</b><span>industries: AI media, EdTech, research</span></div>
+    <div class="metric"><b>5</b><span>public project repos</span></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Case studies</h2>
+    <p class="lede">Clean-room rebuilds of problems I solve at work, each with its own data generator, SQL and live demo, plus one personal AI build.</p>
+    <div class="cases">
+
+      <article class="case">
+        <div class="viz" aria-hidden="true">
+          <svg viewBox="0 0 240 130">
+            <g fill="var(--accent)">
+              <rect x="10" y="14" width="150" height="14" rx="3"/>
+              <rect x="10" y="36" width="112" height="14" rx="3" opacity=".8"/>
+              <rect x="10" y="58" width="78" height="14" rx="3" opacity=".65"/>
+              <rect x="10" y="80" width="46" height="14" rx="3" opacity=".5"/>
+              <rect x="10" y="102" width="28" height="14" rx="3" opacity=".35"/>
+            </g>
+            <g font-family="Inter,sans-serif" font-size="10" fill="var(--muted)">
+              <text x="166" y="25">Video</text><text x="128" y="47">LLM</text><text x="94" y="69">Image</text><text x="62" y="91">Audio</text><text x="44" y="113">Lip-sync</text>
+            </g>
+            <path d="M204 18 V116" stroke="var(--line)" stroke-width="2"/>
+            <g font-family="Inter,sans-serif" font-size="9.5" fill="var(--ink)">
+              <circle cx="214" cy="40" r="4" fill="#e6261f"/><text x="212" y="58" text-anchor="middle">RCA</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>AI chat → cost RCA dashboard</h3>
+          <p>Turns AI-studio chat logs into cost insight: where spend goes, why episodes get regenerated, and whether the data can be trusted.</p>
+          <ul>
+            <li>Cost split across 6 buckets, actual vs per-minute benchmark</li>
+            <li>Regeneration root causes, labelled by humans after a keyword heuristic proved unreliable</li>
+            <li>Data-health panel: passed checks vs warnings</li>
+          </ul>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">RCA</span></div>
+          <div class="links">
+            <a class="btn" href="https://connectankitpatel1999-ap.github.io/ai-chat-cost-rca-dashboard/" rel="noopener">Live demo</a>
+            <a class="btn" href="https://github.com/connectankitpatel1999-ap/ai-chat-cost-rca-dashboard" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="viz" aria-hidden="true">
+          <svg viewBox="0 0 240 130">
+            <path d="M24 10 V114 H232" stroke="var(--line)" stroke-width="2" fill="none"/>
+            <path d="M24 70 H232" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>
+            <g fill="var(--accent)" opacity=".75">
+              <circle cx="44" cy="92" r="5"/><circle cx="62" cy="84" r="4"/><circle cx="80" cy="96" r="6"/><circle cx="96" cy="78" r="4"/>
+              <circle cx="114" cy="88" r="5"/><circle cx="130" cy="74" r="7"/><circle cx="150" cy="82" r="4"/><circle cx="170" cy="76" r="5"/>
+              <circle cx="190" cy="86" r="4"/><circle cx="206" cy="80" r="6"/>
+            </g>
+            <g fill="#e6261f"><circle cx="118" cy="36" r="6"/><circle cx="178" cy="48" r="5"/></g>
+            <text x="230" y="64" font-family="Inter,sans-serif" font-size="9.5" fill="var(--muted)" text-anchor="end">target</text>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Artist productivity &amp; cost efficiency</h3>
+          <p>A monthly view of output minutes, cost per output minute against target, and where efficiency spreads across artists and projects.</p>
+          <ul>
+            <li>Sortable, paginated artist leaderboard</li>
+            <li>Cost-vs-output scatter that flags outliers above target</li>
+            <li>Final-runtime reconciliation between two sources</li>
+          </ul>
+          <div class="tags"><span class="tag">Databricks SQL</span><span class="tag">Unit economics</span><span class="tag">Python</span></div>
+          <div class="links">
+            <a class="btn" href="https://connectankitpatel1999-ap.github.io/artist-productivity-cost-dashboard/" rel="noopener">Live demo</a>
+            <a class="btn" href="https://github.com/connectankitpatel1999-ap/artist-productivity-cost-dashboard" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="viz" aria-hidden="true">
+          <svg viewBox="0 0 240 130" font-family="Inter,sans-serif" font-size="10">
+            <g fill="var(--bg)" stroke="var(--line)" stroke-width="1.5">
+              <rect x="8" y="14" width="66" height="30" rx="6"/><rect x="8" y="50" width="66" height="30" rx="6"/><rect x="8" y="86" width="66" height="30" rx="6"/>
+              <rect x="166" y="50" width="66" height="30" rx="6"/>
+            </g>
+            <rect x="94" y="40" width="54" height="50" rx="8" fill="var(--accent)"/>
+            <g fill="var(--ink)" text-anchor="middle">
+              <text x="41" y="33">dirty IDs</text><text x="41" y="69">last 3 days</text><text x="41" y="105">sync log</text>
+              <text x="199" y="69">clean</text>
+            </g>
+            <text x="121" y="69" fill="#fff" text-anchor="middle" font-weight="600">match</text>
+            <g stroke="var(--muted)" stroke-width="1.5" fill="none"><path d="M74 29 C86 29 84 56 94 56"/><path d="M74 65 H94"/><path d="M74 101 C86 101 84 74 94 74"/><path d="M148 65 H166"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Analytics engineering patterns</h3>
+          <p>Reusable, secret-free templates for the plumbing behind reliable reporting.</p>
+          <ul>
+            <li>Fuzzy ID mapping with rapidfuzz and hold-out validation</li>
+            <li>Rolling 3-day incremental refresh that avoids timeouts</li>
+            <li>Stale-sync detection plus row and total reconciliation</li>
+            <li>Apps Script starter: dry-run flag, row-count guard, Slack SLA alerts</li>
+          </ul>
+          <div class="tags"><span class="tag">rapidfuzz</span><span class="tag">SQL</span><span class="tag">Apps Script</span><span class="tag">clasp + Git</span></div>
+          <div class="links">
+            <a class="btn" href="https://github.com/connectankitpatel1999-ap/analytics-engineering-patterns" rel="noopener">Patterns</a>
+            <a class="btn" href="https://github.com/connectankitpatel1999-ap/apps-script-reporting-starter" rel="noopener">Apps Script starter</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="viz" aria-hidden="true">
+          <svg viewBox="0 0 240 130" font-family="Inter,sans-serif" font-size="9.5">
+            <g fill="var(--muted)">
+              <text x="8" y="20">Localization</text><text x="8" y="39">Scene</text><text x="8" y="58">Emotion</text>
+              <text x="8" y="77">Conflict</text><text x="8" y="96">Format</text><text x="8" y="115">Cues</text>
+            </g>
+            <g fill="var(--line)">
+              <rect x="74" y="12" width="150" height="5" rx="2"/><rect x="74" y="31" width="150" height="5" rx="2"/><rect x="74" y="50" width="150" height="5" rx="2"/>
+              <rect x="74" y="69" width="150" height="5" rx="2"/><rect x="74" y="88" width="150" height="5" rx="2"/><rect x="74" y="107" width="150" height="5" rx="2"/>
+            </g>
+            <g fill="var(--accent)">
+              <rect x="74" y="12" width="128" height="5" rx="2"/><rect x="74" y="31" width="110" height="5" rx="2"/><rect x="74" y="50" width="86" height="5" rx="2"/>
+              <rect x="74" y="69" width="98" height="5" rx="2"/><rect x="74" y="88" width="142" height="5" rx="2"/><rect x="74" y="107" width="104" height="5" rx="2"/>
+            </g>
+            <g fill="#e6261f"><rect x="173" y="9" width="2.5" height="11"/><rect x="190" y="28" width="2.5" height="11"/><rect x="186" y="47" width="2.5" height="11"/><rect x="180" y="66" width="2.5" height="11"/><rect x="206" y="85" width="2.5" height="11"/><rect x="192" y="104" width="2.5" height="11"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>ScriptForge Studio</h3>
+          <p>Personal AI build: turns raw video into formatted screenplays, then scores each AI script against a human-written reference.</p>
+          <ul>
+            <li>QA validator with a six-part rubric: localization, scene description, emotion, conflict and tension, formatting, performance cues</li>
+            <li>Original, Localization and Reskin workflows, with a persistent Cast Bible that keeps characters consistent across episodes</li>
+            <li>Node.js/Express proxy keeps the API key and admin password server-side, and handles 429/503 rate-limit errors</li>
+          </ul>
+          <div class="tags"><span class="tag">Gemini API</span><span class="tag">Node.js / Express</span><span class="tag">JavaScript</span><span class="tag">Evaluation</span></div>
+          <div class="links">
+            <a class="btn" href="mailto:connect.ankitpatel1999@gmail.com?subject=ScriptForge%20Studio%20demo">Demo on request</a>
+            <a class="btn" href="https://github.com/connectankitpatel1999-ap/scriptforge-studio" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">All dashboards use synthetic demo data, recreated for portfolio demonstration. ScriptForge Studio is a personal project shown with synthetic or public-domain samples only. No employer code, data or names are used.</p>
+  </div>
+</section>
+
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li>
+        <div class="job"><h3>Analyst</h3><span class="when">Apr 2026 – Present</span></div>
+        <p class="org">Dashverse <small>· AI video and micro-drama platform</small></p>
+        <ul>
+          <li>Own SQL analytics across PostgreSQL, Databricks and BigQuery in Metabase, tracking AI video production spend across six cost buckets against a per-minute cost target.</li>
+          <li>Found an unattributed-credit gap caused by stale syncs, merged show IDs that inflated spend, and heavy spend concentration in a few models; closed an episode-turnaround reporting discrepancy and added automated freshness checks across databases.</li>
+          <li>Built a Python (rapidfuzz) fuzzy-matching pipeline with hold-out validation to deduplicate a large contact dataset, and moved failing full exports to rolling 3-day incremental refreshes.</li>
+          <li>Built version-controlled (clasp + Git) Google Apps Script pipelines syncing Metabase and an external runtime source into production trackers, with Slack SLA alerts for stuck episodes.</li>
+        </ul>
+      </li>
+      <li>
+        <div class="job"><h3>Operation Manager</h3><span class="when">Feb 2025 – Mar 2026</span></div>
+        <p class="org">Masai School <small>· EdTech</small></p>
+        <ul>
+          <li>Ran B2C funnel analytics and live weekly forecasting across multiple programs and influencer campaigns.</li>
+          <li>Built a counsellor performance and incentive dashboard (daily sessions, time per lead, program-level conversion, live payout tracking) that helped lift connect and conversion rates.</li>
+          <li>Set up automated WhatsApp and messaging workflows that added conversion lift, and Apps Script automations that removed hours of manual work every week.</li>
+        </ul>
+      </li>
+      <li>
+        <div class="job"><h3>Data Research Associate</h3><span class="when">Oct 2023 – Feb 2025</span></div>
+        <p class="org">Convergence Inc.</p>
+        <ul>
+          <li>Analysed operational data across a portfolio of assets to raise productivity, and automated recurring SQL and Excel reporting to cut manual workload.</li>
+        </ul>
+      </li>
+      <li>
+        <div class="job"><h3>Education</h3></div>
+        <div class="edu">
+          <div>Data Analytics<span>Masai School · 2022–2023</span></div>
+          <div>MBA<span>Sage University · 2020–2022</span></div>
+          <div>BBA<span>DAVV University · 2017–2020</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="stack">
+  <div class="wrap">
+    <h2>Tech stack</h2>
+    <div class="stackgrid">
+      <div class="group"><h3>SQL</h3><div class="tags"><span class="tag">Databricks</span><span class="tag">PostgreSQL</span><span class="tag">BigQuery</span></div></div>
+      <div class="group"><h3>Python</h3><div class="tags"><span class="tag">pandas</span><span class="tag">rapidfuzz</span></div></div>
+      <div class="group"><h3>BI and spreadsheets</h3><div class="tags"><span class="tag">Metabase</span><span class="tag">Power BI</span><span class="tag">Google Sheets</span><span class="tag">Advanced Excel</span></div></div>
+      <div class="group"><h3>Automation</h3><div class="tags"><span class="tag">Google Apps Script</span><span class="tag">clasp + Git</span><span class="tag">Slack alerting</span></div></div>
+      <div class="group"><h3>Data reliability</h3><div class="tags"><span class="tag">Data quality and reconciliation</span><span class="tag">Freshness monitoring</span><span class="tag">Incremental refreshes</span></div></div>
+      <div class="group"><h3>Analysis</h3><div class="tags"><span class="tag">Root cause analysis</span><span class="tag">Unit economics</span><span class="tag">Cost analytics</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk data</h2>
+      <p>Hiring for a Data Analyst, Business Analyst or Analytics Engineer role? Email is the fastest way to reach me.</p>
+    </div>
+    <div class="contact">
+      <span class="mail" id="mail">connect.ankitpatel1999@gmail.com</span>
+      <div class="row">
+        <a class="btn solid" href="mailto:connect.ankitpatel1999@gmail.com">Send email</a>
+        <button class="btn" id="copy" type="button">Copy address</button>
+      </div>
+      <div class="row">
+        <a class="btn" href="https://linkedin.com/in/ankit-patel-ap99" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/connectankitpatel1999-ap" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <p class="fine">© <span id="year">2026</span> Ankit Patel · Case-study data is synthetic, recreated for portfolio demonstration.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
