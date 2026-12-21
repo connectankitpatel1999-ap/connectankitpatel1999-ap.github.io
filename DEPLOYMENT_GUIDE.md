@@ -1,6 +1,6 @@
 # How to update and deploy this portfolio (no coding needed)
 
-This guide covers everything you need to keep the portfolio live: the website, the two dashboards and the template repos. All of it runs on **GitHub Pages**, which is free and needs no server.
+This guide covers everything you need to keep the portfolio live: the website and the two dashboards. All of it runs on **GitHub Pages**, which is free and needs no server.
 
 ## What lives where
 
@@ -43,7 +43,7 @@ This guide covers everything you need to keep the portfolio live: the website, t
 
 ## 5. Pin your best repos on your profile
 
-On your GitHub profile page, click **Customize your pins** and tick the two dashboards and `analytics-engineering-patterns`.
+On your GitHub profile page, click **Customize your pins** and tick the two dashboards and `pulsemail`.
 
 ## Rules to keep it safe
 
