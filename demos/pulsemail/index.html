@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseMail demo</title>
+<meta name="description" content="Interactive demo of PulseMail: lead verification, chunked queue dispatch with rate limits, and a deliverability circuit breaker. Synthetic data, nothing is sent.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ecf8);--muted:light-dark(#4a5068,#a3abc4);--pale:light-dark(#eef2ff,#121831);--line:light-dark(#d6dcf0,#252d4a);--accent:light-dark(#1240e0,#8aa6ff);--strip:light-dark(#1240e0,#0f2a9e);--red:light-dark(#d4201a,#ff6b62);--green:light-dark(#00874c,#3fd28c);--amber:light-dark(#a86a00,#ffc44d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+p{margin:0}a{color:var(--accent)}
+.band{padding:clamp(20px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--strip);color:#fff}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}header .top a{color:#dfe6ff}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:999px;font-size:13px}
+header h1{font-size:clamp(28px,4vw,42px);margin-top:16px}header .sub{color:#dfe6ff;margin-top:8px;max-width:72ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.panel h2{font-size:19px;margin-bottom:10px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer}
+label.opt:has(input:checked){border-color:var(--accent);background:var(--pale)}
+label.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+label.opt b{display:block;font-size:15px}label.opt span{font-size:13px;color:var(--muted)}
+.vbar{display:flex;height:14px;border-radius:5px;overflow:hidden;margin:10px 0 6px}
+.vbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.legend b{color:var(--ink)}
+.mail{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;background:var(--pale)}
+.mail .subj{font-weight:600;margin-bottom:8px}
+.var{background:light-dark(#dfe6ff,#24305e);border-radius:4px;padding:0 4px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.switch{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:15px;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--green)}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:none;color:var(--accent)}
+.btn.warn{background:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.small{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:20px}
+.kpi{padding:14px 16px;border-left:1px solid var(--line)}.kpi:first-child{border-left:0}
+.kpi span{display:block;font-size:13px;color:var(--muted)}
+.kpi b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.4vw,30px);font-variant-numeric:tabular-nums}
+.kpi b.bad{color:var(--red)}.kpi b.good{color:var(--green)}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-top:1px solid var(--line)}.kpi:nth-child(-n+2){border-top:0}.kpi:nth-child(odd){border-left:0}.kpi:last-child{grid-column:1/-1}}
+.live{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:900px){.live{grid-template-columns:minmax(0,1fr)}}
+.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:4px;margin:10px 0}
+.queue i{height:22px;border-radius:4px;background:var(--pale);border:1px solid var(--line)}
+.queue i.sent{background:var(--accent);border-color:var(--accent)}
+.queue i.run{background:var(--amber);border-color:var(--amber)}
+.queue i.held{background:none;border:1.5px dashed var(--red)}
+svg#chart{width:100%;height:170px;display:block}
+.breaker{margin-top:12px;padding:12px 14px;border-radius:8px;border:1.5px solid var(--green);font-size:14px}
+.breaker.trip{border-color:var(--red);background:light-dark(#fff1f0,#2a1214)}
+.log{list-style:none;margin:0;padding:0;font-size:13.5px;font-variant-numeric:tabular-nums;max-height:330px;overflow:auto}
+.log li{padding:7px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px}
+.log time{color:var(--muted)}
+.log .e{color:var(--red);font-weight:600}.log .ok{color:var(--green)}
+pre{background:var(--pale);border-radius:8px;padding:12px;font-size:13px;overflow:auto}
+details summary{cursor:pointer;font-weight:600;margin-top:16px;min-height:32px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top"><span class="pill">Interactive demo · synthetic leads, nothing is sent</span><a href="../../#work">← Back to portfolio</a></div>
+    <h1>PulseMail</h1>
+    <p class="sub">An in-house bulk email platform: verify leads, queue large campaigns in chunks under rate limits, and let a circuit breaker stop sending when deliverability drops. This page simulates the real worker pipeline in your browser.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="grid3">
+      <section class="panel">
+        <h2>1 · Audience</h2>
+        <div id="aud"></div>
+        <div class="vbar" id="vbar" aria-hidden="true"></div>
+        <div class="legend" id="vleg"></div>
+        <p class="small" style="margin-top:6px">Verification runs async: syntax, then DNS MX, then a verifier API. Only <b>valid</b> leads are queued. Risky and invalid ones go to quarantine.</p>
+      </section>
+      <section class="panel">
+        <h2>2 · Template</h2>
+        <div class="mail">
+          <p class="subj">Subject: <span class="var">{{first_name}}</span>, your Northwind spring catalogue is here</p>
+          <p>Hi <span class="var">{{first_name}}</span>,</p>
+          <p style="margin-top:8px">The new range for <span class="var">{{company}}</span> is live, with early pricing for the first two weeks.</p>
+          <p style="margin-top:8px">Best Regards,<br>Team Northwind</p>
+          <p class="small" style="margin-top:10px">Footer auto-added: one-click unsubscribe (signed token, RFC 8058 header).</p>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>3 · Launch</h2>
+        <label class="switch"><input type="checkbox" id="sandbox" checked> Sandbox mode (redirects every email to a test inbox)</label>
+        <p class="small">Rate limits: <b>40/s</b> per second, hourly and daily caps in Redis. Batch size: <b>1,000</b> leads per queue job.</p>
+        <div class="row">
+          <button class="btn" id="launch" type="button">Launch campaign</button>
+          <button class="btn ghost" id="reset" type="button">Reset</button>
+        </div>
+        <p class="small" style="margin-top:10px" id="launchNote">Pick an audience, then launch. The "Old trade-show list" has a bad segment, so it trips the breaker.</p>
+      </section>
+    </div>
+
+    <section aria-label="Live campaign figures"><div class="kpis" id="kpis"></div></section>
+
+    <div class="live">
+      <section class="panel">
+        <h2>Queue (each block is one batch of 1,000 leads)</h2>
+        <div class="queue" id="queue"></div>
+        <h3 style="font-size:16px;margin-top:6px">Rolling 24-hour bounce rate</h3>
+        <svg id="chart" role="img" aria-label="Bounce rate over time with the 2 percent breaker limit"></svg>
+        <div class="breaker" id="breaker">Circuit breaker: <b>closed</b>. Sending allowed while bounce is under 2% and complaints are under 0.1%.</div>
+        <div class="row" id="approveRow" hidden>
+          <button class="btn warn" id="approve" type="button">Admin: quarantine bad batches and resume</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Worker log</h2>
+        <ul class="log" id="log"><li><time>--:--</time><span class="small">Waiting for launch.</span></li></ul>
+        <details>
+          <summary>The SQL behind the breaker check</summary>
+<pre>SELECT
+  COUNT(*) FILTER (WHERE status = 'bounced')    ::float / NULLIF(COUNT(*), 0) AS bounce_rate,
+  COUNT(*) FILTER (WHERE status = 'complained') ::float / NULLIF(COUNT(*), 0) AS complaint_rate
+FROM send_logs
+WHERE sent_at &gt;= now() - interval '24 hours';
+-- trip when bounce_rate &gt; 0.02 OR complaint_rate &gt; 0.001</pre>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap">Synthetic demo with the fictional brand "Northwind". Lead counts, bounce rates and timings are simulated in your browser, and nothing is emailed. The real app does this with Express, PostgreSQL/Prisma and Redis/BullMQ workers. Built by <a href="../../">Ankit Patel</a>.</div></footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const AUD = [
+  { id: 'a', name: 'Spring retailers', leads: 12400, valid: 0.86, risky: 0.09, bad: [], note: 'Clean list, recently verified' },
+  { id: 'b', name: 'Newsletter sign-ups', leads: 48200, valid: 0.91, risky: 0.06, bad: [], note: 'Opt-in, low risk' },
+  { id: 'c', name: 'Old trade-show list', leads: 121500, valid: 0.74, risky: 0.15, bad: [38, 39, 40, 41, 42], note: 'Large and stale, with one bad segment' },
+];
+const RATE = 40;            // emails per simulated second
+const STEP = 5;             // simulated seconds per animation frame
+const BATCH = 1000;
+const LIMIT = 0.02;
+
+let aud = AUD[2], st = null, timer = null;
+
+$('aud').innerHTML = AUD.map((a, i) => `<label class="opt"><input type="radio" name="aud" value="${i}" ${i === 2 ? 'checked' : ''}>
+  <div><b>${a.name}</b><span>${fmt(a.leads)} leads · ${a.note}</span></div></label>`).join('');
+$('aud').addEventListener('change', (e) => { if (st && st.running) return; aud = AUD[+e.target.value]; reset(); });
+
+function verifyBar() {
+  const v = aud.valid, r = aud.risky, x = 1 - v - r;
+  $('vbar').innerHTML = `<i style="width:${v * 100}%;background:var(--green)"></i><i style="width:${r * 100}%;background:var(--amber)"></i><i style="width:${x * 100}%;background:var(--red)"></i>`;
+  $('vleg').innerHTML = `<span><b>${fmt(aud.leads * v)}</b> valid</span><span><b>${fmt(aud.leads * r)}</b> risky → quarantine</span><span><b>${fmt(aud.leads * x)}</b> invalid → quarantine</span>`;
+}
+
+function reset() {
+  clearInterval(timer);
+  const total = Math.round(aud.leads * aud.valid);
+  st = { total, batches: Math.ceil(total / BATCH), sent: 0, bounced: 0, complaints: 0, t: 0, series: [], tripped: false, running: false, held: new Set(), done: false, skipped: 0 };
+  verifyBar(); drawQueue(); drawKpis(); drawChart();
+  $('breaker').className = 'breaker';
+  $('breaker').innerHTML = 'Circuit breaker: <b>closed</b>. Sending allowed while bounce is under 2% and complaints are under 0.1%.';
+  $('approveRow').hidden = true;
+  $('launch').disabled = false;
+  $('log').innerHTML = '<li><time>--:--</time><span class="small">Waiting for launch.</span></li>';
+}
+
+function clock() { const s = st.t; return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+function log(msg, cls = '') {
+  const li = document.createElement('li');
+  li.innerHTML = `<time>${clock()}</time><span class="${cls}"></span>`;
+  li.querySelector('span').textContent = msg;
+  const l = $('log'); if (l.firstChild && l.firstChild.textContent.includes('Waiting')) l.innerHTML = '';
+  l.prepend(li);
+}
+
+function drawQueue() {
+  const cur = Math.floor(st.sent / BATCH);
+  let h = '';
+  for (let i = 0; i < st.batches; i++) {
+    const cls = st.held.has(i) ? 'held' : i < cur ? 'sent' : i === cur && st.running ? 'run' : '';
+    h += `<i class="${cls}" title="Batch ${i + 1}"></i>`;
+  }
+  $('queue').innerHTML = h;
+}
+function rate() {
+  const w = st.series.slice(-30);
+  const s = w.reduce((a, p) => a + p.s, 0), b = w.reduce((a, p) => a + p.b, 0);
+  return s ? b / s : 0;
+}
+function drawKpis() {
+  const r = rate();
+  const k = [
+    ['Queued (valid)', fmt(st.total)],
+    ['Sent', fmt(st.sent - st.skipped)],
+    ['Bounced', fmt(st.bounced)],
+    ['Rolling bounce', (r * 100).toFixed(2) + '%', r > LIMIT ? 'bad' : st.sent ? 'good' : ''],
+    ['Status', st.tripped ? 'Paused' : st.done ? 'Complete' : st.running ? 'Sending' : 'Ready', st.tripped ? 'bad' : st.done ? 'good' : ''],
+  ];
+  $('kpis').innerHTML = k.map(([l, v, c]) => `<div class="kpi"><span>${l}</span><b class="${c || ''}">${v}</b></div>`).join('');
+}
+function drawChart() {
+  const svg = $('chart'), W = svg.clientWidth || 500, H = svg.clientHeight || 170, L = 40, R = 8, T = 8, B = 20;
+  const pts = []; let acc = [];
+  st.series.forEach((p, i) => { acc.push(p); if (acc.length > 30) acc.shift(); const s = acc.reduce((a, q) => a + q.s, 0), b = acc.reduce((a, q) => a + q.b, 0); pts.push([i, s ? b / s : 0]); });
+  const n = Math.max(60, pts.length), ymax = 0.04;
+  const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => H - B - (Math.min(v, ymax) / ymax) * (H - T - B);
+  const path = pts.map(([i, v], k) => `${k ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = [0, 0.01, 0.02, 0.03, 0.04].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${v * 100}%</text>`).join('') +
+    `<line x1="${L}" x2="${W - R}" y1="${y(LIMIT)}" y2="${y(LIMIT)}" stroke="var(--red)" stroke-dasharray="5 4"/><text x="${W - R}" y="${y(LIMIT) - 5}" font-size="11" text-anchor="end" fill="var(--red)">breaker 2%</text>` +
+    (path ? `<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>` : '') +
+    `<text x="${(L + W) / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="var(--muted)">simulated seconds</text>`;
+}
+const ro = new ResizeObserver(() => st && drawChart());
+ro.observe($('chart'));
+
+function tick() {
+  if (st.tripped || st.done) return;
+  st.t += STEP;
+  // skip quarantined batches
+  while (st.held.has(Math.floor(st.sent / BATCH)) && st.sent < st.total) { const nx = Math.min(st.total, (Math.floor(st.sent / BATCH) + 1) * BATCH); st.skipped += nx - st.sent; st.sent = nx; }
+  const sent = Math.min(RATE * STEP, st.total - st.sent);
+  const batch = Math.floor(st.sent / BATCH);
+  const badSeg = aud.bad.includes(batch);
+  const p = badSeg ? 0.07 : 0.004 + Math.random() * 0.004;
+  let b = 0; for (let i = 0; i < sent; i++) if (Math.random() < p) b++;
+  const prevBatch = batch;
+  st.sent += sent; st.bounced += b; st.series.push({ s: sent, b });
+  if (Math.floor(st.sent / BATCH) !== prevBatch) log(`Batch ${prevBatch + 1} done (${fmt(BATCH)} jobs, deterministic IDs camp-42:b${prevBatch + 1}:*)`);
+  if (rate() > LIMIT && st.series.length > 10) {
+    st.tripped = true; st.running = false; clearInterval(timer);
+    aud.bad.forEach((i) => { if (i >= batch) st.held.add(i); });
+    $('breaker').className = 'breaker trip';
+    $('breaker').innerHTML = `Circuit breaker: <b>TRIPPED</b>. Rolling bounce ${(rate() * 100).toFixed(2)}% is over the 2% limit. Queue, sequences and warm-up are paused until an admin approves.`;
+    log(`Breaker tripped: bounce ${(rate() * 100).toFixed(2)}% > 2%. Queue paused.`, 'e');
+    log(`Batches ${aud.bad.map((i) => i + 1).join(', ')} flagged as the source and held.`, 'e');
+    $('approveRow').hidden = false;
+  }
+  if (st.sent >= st.total) {
+    st.done = true; st.running = false; clearInterval(timer);
+    log(`Campaign complete: ${fmt(st.sent - st.skipped)} sent, ${fmt(st.bounced)} bounced, ${fmt(st.skipped)} held in quarantine.`, 'ok');
+  }
+  drawQueue(); drawKpis(); drawChart();
+}
+
+$('launch').addEventListener('click', () => {
+  if (st.running || st.done) return;
+  st.running = true; $('launch').disabled = true;
+  log(`Audience "${aud.name}": ${fmt(aud.leads)} leads, ${fmt(st.total)} valid after verification.`);
+  log(`Materialised ${st.batches} batches with queue.addBulk. Rate limit ${RATE}/s.`);
+  log($('sandbox').checked ? 'Sandbox ON: every message goes to the test inbox.' : 'Sandbox OFF: live sending (simulated on this page).', $('sandbox').checked ? 'ok' : '');
+  timer = setInterval(tick, reduce ? 20 : 60);
+});
+$('approve').addEventListener('click', () => {
+  st.tripped = false; st.running = true; st.series = st.series.map((p) => ({ s: p.s, b: 0 })).slice(-5);
+  $('approveRow').hidden = true;
+  $('breaker').className = 'breaker';
+  $('breaker').innerHTML = 'Circuit breaker: <b>closed</b> after admin reset. Bad batches stay quarantined.';
+  log('Admin approved reset. Flagged batches quarantined, sending resumed.', 'ok');
+  timer = setInterval(tick, reduce ? 20 : 60);
+});
+$('reset').addEventListener('click', reset);
+reset();
+}
+</script>
+</body>
+</html>
